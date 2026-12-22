@@ -91,7 +91,15 @@ dialog button{position:absolute;z-index:1;top:.65rem;right:.65rem;display:grid;p
 dialog button:focus-visible{outline-offset:-3px}
 dialog:not([open]){display:none}
 body:has(dialog[open]){overflow:hidden}
-.terms span{display:inline-block;max-width:100%}
+/* Keep short phrases together, with room to wrap again at large text sizes. */
+.terms span,.unit{display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+.sentence{display:block;text-wrap:balance}
+summary,.features p,.document nav a,.tail p,.switch button,.credit{text-wrap:balance}
+.document nav a{display:block}
+:lang(ja) .document p,:lang(ja) details p,:lang(ja) .report{text-wrap:wrap}
+@media(max-width:26rem){
+  .foot nav:lang(ja){font-size:.82rem;column-gap:.8rem}
+}
 .storelink{display:block;padding:12px 0}
 .storelink img{height:54px;width:auto}
 .reading{padding:clamp(3rem,6.5vw,6rem) 0 clamp(4rem,8vw,8rem)}
@@ -169,7 +177,7 @@ details p{margin:0 1rem 1.5rem 0;line-height:1.8}
   .hero{padding-top:2rem;gap:2rem}.brand{font-size:1.42rem}
   .navline nav{gap:.75rem;font-size:.82rem}
   .lang{gap:.3rem}
-  .copy p:lang(ja){font-size:.94rem;letter-spacing:-.025em}
+  .copy p:lang(ja){font-size:clamp(.875rem,4.45vw,.94rem);letter-spacing:-.025em}
   .contact .button{font-size:.875rem;padding-inline:.8rem}
   .contact .ctas{gap:.6rem}
 }
@@ -207,5 +215,10 @@ details p{margin:0 1rem 1.5rem 0;line-height:1.8}
 .report+.report{margin-top:.8rem}
 @media(max-width:56rem){.builder{grid-template-columns:100%;gap:1.75rem}.builder>div:first-child p{max-width:36em}}
 @media(max-width:29rem){.trial-title strong,.extra strong{font-size:1rem}.switch button{font-size:.88rem}.trial-title span,.extra span{font-size:.86rem}.trial{padding:1rem}.extra{gap:.2rem .6rem}}
+@media(max-width:22rem){
+ .switch button:lang(en){padding-inline:.15rem}
+ .copy p:lang(en){font-size:.94rem}
+ .faq h2:lang(en){font-size:1.4rem}
+}
 @media(prefers-reduced-motion:no-preference){.switch:not([hidden])+div .sample:not([hidden]) em{display:inline-block;animation:liftIn .24s ease-out}@keyframes liftIn{from{opacity:.45;transform:translateY(.08em)}to{opacity:1;transform:none}}}
 @media print{.switch{display:none}.trial .sample[hidden],.switch:not([hidden])+div h3{display:block!important}}
