@@ -100,7 +100,7 @@ summary,.features p,.document nav a,.tail p,.switch button,.credit{text-wrap:bal
 @media(max-width:26rem){
   .foot nav:lang(ja){font-size:.82rem;column-gap:.8rem}
 }
-.storelink{display:block;padding:12px 0}
+.storelink{display:block;padding:15px;flex:none}
 .storelink img{height:54px;width:auto}
 .reading{padding:clamp(3rem,6.5vw,6rem) 0 clamp(4rem,8vw,8rem)}
 .reading h1{font-size:clamp(2.7rem,5.7vw,5rem)}
@@ -216,6 +216,7 @@ details p{margin:0 1rem 1.5rem 0;line-height:1.8}
 @media(max-width:56rem){.builder{grid-template-columns:100%;gap:1.75rem}.builder>div:first-child p{max-width:36em}}
 @media(max-width:29rem){.trial-title strong,.extra strong{font-size:1rem}.switch button{font-size:.88rem}.trial-title span,.extra span{font-size:.86rem}.trial{padding:1rem}.extra{gap:.2rem .6rem}}
 @media(max-width:22rem){
+ .availability:lang(en){gap:.35rem;letter-spacing:0}
  .switch button:lang(en){padding-inline:.15rem}
  .copy p:lang(en){font-size:.94rem}
  .faq h2:lang(en){font-size:1.4rem}
